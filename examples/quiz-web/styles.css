@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ee;
+  --panel: #fffdf8;
+  --ink: #1d2428;
+  --muted: #657078;
+  --line: #ded7cc;
+  --accent: #1f7a6d;
+  --accent-strong: #135e54;
+  --accent-soft: #dff0eb;
+  --warn: #a05c1d;
+  --wrong: #b34343;
+  --right: #287a4d;
+  --shadow: 0 22px 60px rgba(29, 36, 40, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(31, 122, 109, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(31, 122, 109, 0.06) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.score-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.84);
+  box-shadow: 0 10px 32px rgba(29, 36, 40, 0.08);
+}
+
+.score-panel span {
+  white-space: nowrap;
+}
+
+.score-panel strong {
+  font-size: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.question-map,
+.quiz-panel {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.question-map {
+  position: sticky;
+  top: 18px;
+  padding: 16px;
+}
+
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.map-button {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: #fffaf0;
+  color: var(--ink);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.map-button.current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.map-button.correct {
+  border-color: rgba(40, 122, 77, 0.42);
+  background: #e5f3ea;
+}
+
+.map-button.wrong {
+  border-color: rgba(179, 67, 67, 0.42);
+  background: #f7e4e1;
+}
+
+.quiz-panel {
+  min-height: 560px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#typeBadge {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7dfd4;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #c49438);
+  transition: width 180ms ease;
+}
+
+h2 {
+  margin: 26px 0 22px;
+  font-size: clamp(21px, 3.2vw, 31px);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 28px 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffaf0;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.option:hover {
+  border-color: rgba(31, 122, 109, 0.55);
+  transform: translateY(-1px);
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.option.locked {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: rgba(40, 122, 77, 0.55);
+  background: #e9f5ec;
+}
+
+.option.incorrect {
+  border-color: rgba(179, 67, 67, 0.5);
+  background: #f8e7e4;
+}
+
+.option-id {
+  font-weight: 800;
+}
+
+.feedback {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  background: #fff8e8;
+  line-height: 1.65;
+}
+
+.feedback.correct {
+  border-left-color: var(--right);
+}
+
+.feedback.wrong {
+  border-left-color: var(--wrong);
+}
+
+.feedback strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.primary-button {
+  min-width: 128px;
+  background: var(--accent);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--accent-strong);
+}
+
+.secondary-button {
+  background: #fffaf0;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.ghost-button {
+  min-height: 36px;
+  padding: 0 12px;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--accent-strong);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.empty-state {
+  padding: 20px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 22px, 560px);
+    padding: 18px 0;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .score-panel {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .question-map {
+    position: static;
+    box-shadow: 0 12px 32px rgba(29, 36, 40, 0.08);
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(6, minmax(38px, 1fr));
+  }
+
+  .quiz-panel {
+    min-height: auto;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #submitButton {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "source": {
+    "input": "I:\\study-system\\_local_artifacts\\doc-scan-ocr-open-source\\examples\\ocr-output",
+    "generatedAt": "2026-07-07T14:09:52.571599+00:00",
+    "generator": "scripts/markdown_to_questions.py"
+  },
+  "questions": [
+    {
+      "id": "q0001",
+      "type": "single",
+      "stem": "哪一项最适合作为题库 JSON 的唯一标识？",
+      "options": [
+        {
+          "id": "A",
+          "text": "页面颜色"
+        },
+        {
+          "id": "B",
+          "text": "稳定题目 ID"
+        },
+        {
+          "id": "C",
+          "text": "题目前的空格数量"
+        },
+        {
+          "id": "D",
+          "text": "浏览器窗口宽度"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题库需要稳定 ID 来保存作答记录、错题记录和后续修订。",
+      "source": {
+        "file": "I:\\study-system\\_local_artifacts\\doc-scan-ocr-open-source\\examples\\ocr-output\\sample_scan_page1.md",
+        "line": 3,
+        "section": "示例扫描件",
+        "originalNumber": "1"
+      }
+    },
+    {
+      "id": "q0002",
+      "type": "single",
+      "stem": "OCR 后直接发布题库，最容易遗漏哪一步？",
+      "options": [
+        {
+          "id": "A",
+          "text": "答案对齐校验"
+        },
+        {
+          "id": "B",
+          "text": "改网页背景色"
+        },
+        {
+          "id": "C",
+          "text": "添加装饰图标"
+        },
+        {
+          "id": "D",
+          "text": "删除所有来源信息"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题目和答案错位会直接破坏题库可信度，必须先校验。",
+      "source": {
+        "file": "I:\\study-system\\_local_artifacts\\doc-scan-ocr-open-source\\examples\\ocr-output\\sample_scan_page1.md",
+        "line": 11,
+        "section": "示例扫描件",
+        "originalNumber": "2"
+      }
+    },
+    {
+      "id": "q0003",
+      "type": "true_false",
+      "stem": "判断题：扫描识别后的 Markdown 可以进一步转换成 JSON，供纯前端页面读取。",
+      "options": [
+        {
+          "id": "T",
+          "text": "正确"
+        },
+        {
+          "id": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "explanation": "前端页面可以直接读取静态 JSON 文件，不一定需要后端服务。",
+      "source": {
+        "file": "I:\\study-system\\_local_artifacts\\doc-scan-ocr-open-source\\examples\\ocr-output\\sample_scan_page1.md",
+        "line": 19,
+        "section": "示例扫描件",
+        "originalNumber": "3"
+      }
+    }
+  ]
+}

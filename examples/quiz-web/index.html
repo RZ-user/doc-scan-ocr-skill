@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OCR 刷题示例</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="刷题状态">
+      <div>
+        <p class="eyebrow">OCR Quiz Demo</p>
+        <h1>扫描题库练习</h1>
+      </div>
+      <div class="score-panel" aria-live="polite">
+        <span><strong id="scoreText">0</strong> 分</span>
+        <span id="progressText">0 / 0</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="question-map" aria-label="题目导航">
+        <div class="map-head">
+          <span>题目</span>
+          <button class="ghost-button" id="restartButton" type="button">重做</button>
+        </div>
+        <div class="map-grid" id="questionMap"></div>
+      </aside>
+
+      <section class="quiz-panel" aria-label="当前题目">
+        <div class="question-meta">
+          <span id="typeBadge">单选题</span>
+          <span id="sourceText">Page -</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar"></div>
+        </div>
+
+        <h2 id="questionStem"></h2>
+        <form id="answerForm" class="options"></form>
+
+        <div id="feedback" class="feedback" hidden></div>
+
+        <div class="actions">
+          <button class="secondary-button" id="prevButton" type="button">上一题</button>
+          <button class="primary-button" id="submitButton" type="button">提交</button>
+          <button class="secondary-button" id="nextButton" type="button">下一题</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script id="embeddedQuestions" type="application/json">
+{
+  "meta": {
+    "title": "OCR 题目样例",
+    "version": 1,
+    "language": "zh-CN",
+    "generatedFrom": "doc-scan-ocr-open-source/example",
+    "description": "示例数据均为虚构内容，用于演示 OCR 扫描结果转成刷题网页的结构。"
+  },
+  "questions": [
+    {
+      "id": "ocr-sample-001",
+      "type": "single",
+      "stem": "对扫描版试卷进行 OCR 后，最适合作为题目唯一标识的字段是：",
+      "options": [
+        { "id": "A", "text": "题目前 8 个字" },
+        { "id": "B", "text": "页码、题号和稳定哈希组合" },
+        { "id": "C", "text": "解析中的第一个关键词" },
+        { "id": "D", "text": "导出文件的创建时间" }
+      ],
+      "answer": ["B"],
+      "explanation": "OCR 文本可能会被重新清洗，单靠题干或创建时间不稳定。页码、题号与内容哈希组合更适合去重和追踪。",
+      "ocr": {
+        "page": 1,
+        "questionNo": "1",
+        "confidence": 0.98,
+        "rawText": "1. 对扫描版试卷进行 OCR 后，最适合作为题目唯一标识的字段是..."
+      }
+    },
+    {
+      "id": "ocr-sample-002",
+      "type": "multiple",
+      "stem": "从 OCR 结果转换题库时，通常需要保留哪些信息？",
+      "options": [
+        { "id": "A", "text": "规范化后的题干" },
+        { "id": "B", "text": "选项文本和选项编号" },
+        { "id": "C", "text": "正确答案与解析" },
+        { "id": "D", "text": "可追溯的页码或原始文本片段" }
+      ],
+      "answer": ["A", "B", "C", "D"],
+      "explanation": "规范字段用于刷题，来源字段用于回查 OCR 误识别。两类信息同时保留，后续校对更可靠。",
+      "ocr": {
+        "page": 2,
+        "questionNo": "2",
+        "confidence": 0.94,
+        "rawText": "2. 从 OCR 结果转换题库时，通常需要保留哪些信息？"
+      }
+    },
+    {
+      "id": "ocr-sample-003",
+      "type": "judge",
+      "stem": "只要 OCR 识别置信度高，就可以跳过题目结构校验。",
+      "options": [
+        { "id": "A", "text": "正确" },
+        { "id": "B", "text": "错误" }
+      ],
+      "answer": ["B"],
+      "explanation": "置信度只说明字符识别概率，不保证题干、选项、答案、解析之间已经正确切分和对应。",
+      "ocr": {
+        "page": 2,
+        "questionNo": "3",
+        "confidence": 0.97,
+        "rawText": "3. 只要 OCR 识别置信度高，就可以跳过题目结构校验。"
+      }
+    },
+    {
+      "id": "ocr-sample-004",
+      "type": "single",
+      "stem": "在纯前端刷题页中，为了保证直接打开 HTML 可用，题库加载的稳妥做法是：",
+      "options": [
+        { "id": "A", "text": "必须连接远程数据库" },
+        { "id": "B", "text": "只依赖浏览器插件读取本地文件" },
+        { "id": "C", "text": "优先读取同目录 JSON，并提供内置样例兜底" },
+        { "id": "D", "text": "把答案写在 CSS 文件名里" }
+      ],
+      "answer": ["C"],
+      "explanation": "许多浏览器会限制 file:// 下的本地 fetch。内置兜底数据能保证双击打开页面时仍可演示完整流程。",
+      "ocr": {
+        "page": 3,
+        "questionNo": "4",
+        "confidence": 0.96,
+        "rawText": "4. 在纯前端刷题页中，为了保证直接打开 HTML 可用..."
+      }
+    },
+    {
+      "id": "ocr-sample-005",
+      "type": "multiple",
+      "stem": "一次提交后，刷题页应当给学习者反馈哪些结果？",
+      "options": [
+        { "id": "A", "text": "本题是否答对" },
+        { "id": "B", "text": "正确答案" },
+        { "id": "C", "text": "解析" },
+        { "id": "D", "text": "已完成进度和当前得分" }
+      ],
+      "answer": ["A", "B", "C", "D"],
+      "explanation": "答题反馈既要告诉学习者结果，也要给出原因，并同步更新整体进度与得分。",
+      "ocr": {
+        "page": 3,
+        "questionNo": "5",
+        "confidence": 0.95,
+        "rawText": "5. 一次提交后，刷题页应当给学习者反馈哪些结果？"
+      }
+    }
+  ]
+}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
